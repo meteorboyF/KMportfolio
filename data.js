@@ -1,8 +1,7 @@
 /* Content data — edit here to update the site. */
 window.SITE = {
   socials: {
-    // Paste the full Facebook profile URL here (the one provided was truncated).
-    facebook: "",
+    facebook: "", // optional: add a Facebook profile URL to show the icon
     linkedin: "https://www.linkedin.com/in/mamun79bd/",
     orcid: "https://orcid.org/0000-0003-0243-8324",
     iriic: "https://iriic.uiu.ac.bd/about-us/",
