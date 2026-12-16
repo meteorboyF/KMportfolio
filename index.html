@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prof. Khondaker A. Mamun, PhD — AI Scientist, Innovator & Entrepreneur</title>
+  <meta name="description" content="Prof. Khondaker Abdullah Al Mamun, PhD — Professor of Artificial Intelligence at United International University, founder of CMED Health, AIMS Lab, Bangladesh's first BCI Lab and IRIIC. AI for healthcare, neurotechnology and policy." />
+  <meta property="og:title" content="Prof. Khondaker A. Mamun, PhD" />
+  <meta property="og:description" content="Academician, Scientist, Innovator, Entrepreneur, AI & Policy Consultant." />
+  <meta property="og:image" content="assets/img/banner.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#070b16" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f6d9a3'/><stop offset='1' stop-color='%233dd6c6'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='43' font-family='Georgia' font-size='30' font-weight='700' text-anchor='middle' fill='%23070b16'>KM</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Khondaker Abdullah Al Mamun",
+    "honorificPrefix": "Prof.",
+    "honorificSuffix": "PhD",
+    "jobTitle": "Professor of Artificial Intelligence",
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "United International University" },
+    "alumniOf": ["University of Southampton", "University of Toronto", "Bangladesh University of Engineering and Technology"],
+    "email": "mailto:mamun@cse.uiu.ac.bd",
+    "sameAs": ["https://www.linkedin.com/in/mamun79bd/", "https://orcid.org/0000-0003-0243-8324", "https://iriic.uiu.ac.bd/about-us/"]
+  }
+  </script>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="glow" id="glow"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark">KM</span>
+        <span>Prof. K. A. Mamun<small>AI · Health · Innovation</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#ventures">Ventures</a>
+        <a href="#innovations">Innovations</a>
+        <a href="#journey">Journey</a>
+        <a href="#awards">Awards</a>
+        <a href="#publications">Research</a>
+        <a href="#press">Press</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <canvas id="neural" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow reveal"><span class="dot"></span>Professor of Artificial Intelligence · UIU</span>
+          <h1 class="reveal" data-d="1">Khondaker A.<br /><span class="grad">Mamun</span>, PhD</h1>
+          <div class="roles reveal" data-d="2">I am an <span class="typed" id="typed">AI Scientist</span></div>
+          <p class="hero-lede reveal" data-d="3">
+            Two decades turning research into real-world impact — from Bangladesh's first Brain–Computer
+            Interface lab to an AI-powered primary healthcare model that has reached over <strong>4 million people</strong>.
+          </p>
+          <div class="hero-actions reveal" data-d="4">
+            <a href="#contact" class="btn btn-primary">Collaborate
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a href="assets/Prof-Mamun-CV-2026.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download CV
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></a>
+          </div>
+          <div class="socials reveal" data-d="4" data-socials></div>
+        </div>
+
+        <div class="portrait-wrap reveal" data-d="2">
+          <div class="portrait-ring"></div>
+          <div class="portrait">
+            <img src="assets/img/portrait.jpg" alt="Portrait of Prof. Khondaker A. Mamun" />
+            <div class="portrait-caption"><b>Prof. K. A. Mamun</b>Dhaka · Bangladesh &nbsp;|&nbsp; USA</div>
+          </div>
+          <div class="float-card fc-1">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3.5 2 1-4-3-2.7 4-.3L12 6l1.5 4 4 .3-3 2.7 1 4z"/><circle cx="12" cy="12" r="10"/></svg></span>
+            <div><b>Digital Bangladesh Award</b><span>Nation's highest digital honour</span></div>
+          </div>
+          <div class="float-card fc-2">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            <div><b>4M+ lives</b><span>reached via the iGP model</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint">Scroll<i></i></div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-label="Affiliations">
+      <div class="marquee-track">
+        <span>United International University</span><span>Washington University of Science &amp; Technology</span><span>CMED Health</span><span>University of Toronto</span><span>University of Southampton</span><span>BUET</span><span>Holland Bloorview Kids Rehabilitation Hospital</span><span>King Saud University</span><span>WHO / ITU FG-AI4H</span><span>UN Technology Bank</span>
+        <span>United International University</span><span>Washington University of Science &amp; Technology</span><span>CMED Health</span><span>University of Toronto</span><span>University of Southampton</span><span>BUET</span><span>Holland Bloorview Kids Rehabilitation Hospital</span><span>King Saud University</span><span>WHO / ITU FG-AI4H</span><span>UN Technology Bank</span>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <span class="kicker">About</span>
+          <h2>Academician, scientist &amp; <em>builder of ecosystems</em>.</h2>
+          <p class="about-quote">Translating cutting-edge AI research into context-aware solutions for critical societal and healthcare needs — from the lab to the last mile.</p>
+          <div class="edu-mini">
+            <div><b>2014</b><span><strong>Postdoctoral Fellow</strong> — University of Toronto &amp; Holland Bloorview Kids Rehabilitation Hospital</span></div>
+            <div><b>2012</b><span><strong>PhD, Computer Science &amp; Medical Engineering</strong> — ISVR, University of Southampton, UK</span></div>
+            <div><b>2007</b><span><strong>MSc, Computer Science &amp; Engineering</strong> — BUET, Bangladesh</span></div>
+            <div><b>2002</b><span><strong>BSc, CSE</strong> — AUST · Ranked first university-wide, Gold Medalist</span></div>
+          </div>
+        </div>
+        <div class="about-body reveal" data-d="1">
+          <p>
+            <strong>Prof. Khondaker Abdullah Al Mamun</strong> is Professor of Artificial Intelligence in the Department of CSE at
+            <strong>United International University (UIU)</strong>, Director of its Graduate Program, and Vice President of the
+            School of AI, Innovation and Entrepreneurship at <strong>Washington University of Science and Technology (WUST), USA</strong>.
+          </p>
+          <p>
+            Over 20 years across Bangladesh, Saudi Arabia, the UK, Canada and the USA, he has pioneered the design, development and
+            deployment of Generative AI and machine-learning systems for government services, education, agriculture, healthcare,
+            MedTech and disability — spanning the full AI lifecycle from large heterogeneous datasets to cloud and on-premise deployments.
+          </p>
+          <p>
+            He founded <strong>AIMS Lab</strong>, Bangladesh's <strong>first Brain–Computer Interface Research Lab</strong>, the
+            <strong>University Innovation Hub</strong>, and <strong>IRIIC</strong> — the country's first university institute integrating research,
+            innovation, incubation and commercialization. As Founder &amp; Chairman of <strong>CMED Health</strong>, he translated his research into the
+            patented <strong>Intelligent General Practitioner (iGP)</strong> model, now deployed in 100+ locations across Bangladesh and India.
+          </p>
+          <p>
+            A trusted advisor to the Government of Bangladesh, WHO, UNICEF, ADB, the World Bank and the UN Technology Bank, he has contributed to the
+            National AI Policy draft, Digital Health Strategy, Disability Policy and MedTech Innovation Strategy, and founded
+            <strong>AI Forum Bangladesh</strong> — a Responsible AI for All initiative towards the SDGs.
+          </p>
+          <div class="pill-list">
+            <span class="pill">Generative AI &amp; LLMs</span><span class="pill">Brain–Computer Interfaces</span><span class="pill">Digital Health</span>
+            <span class="pill">Assistive Technology</span><span class="pill">Neural Engineering</span><span class="pill">IoT &amp; Robotics</span>
+            <span class="pill">AI Policy &amp; Governance</span><span class="pill">Innovation Ecosystems</span><span class="pill">AI for the Global South</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATS ================= -->
+    <section>
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><div class="num"><span data-count="175">0</span><sup>+</sup></div><p>Publications — journals, conferences &amp; book chapters</p></div>
+          <div class="stat"><div class="num">$<span data-count="3">0</span><sup>M+</sup></div><p>Research funding secured as PI on 43 grants</p></div>
+          <div class="stat"><div class="num"><span data-count="700">0</span><sup>+</sup></div><p>Students supervised — PhD, Masters, theses &amp; interns</p></div>
+          <div class="stat"><div class="num"><span data-count="15">0</span></div><p>Patents &amp; copyrights accepted or in process</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VENTURES ================= -->
+    <section class="section" id="ventures">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Labs &amp; Ventures</span><h2>Institutions built <em>from the ground up</em>.</h2></div>
+          <p class="reveal" data-d="1">Several of these are national firsts — each designed to carry ideas from research through to products, policy and people.</p>
+        </div>
+        <div class="ventures">
+          <article class="card venture wide reveal">
+            <span class="first">Since 2016</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 000-7.8z"/><path d="M7 12h3l1.5-3 2 6 1.5-3H17"/></svg></div>
+            <span class="tag">Founder &amp; Chairman</span>
+            <h3>CMED Health</h3>
+            <p>An AI-powered intelligent healthcare ecosystem towards Universal Health Coverage. 30+ projects delivered with government, UNICEF, UNDP, ILO, USAID, SIDA and PKSF.</p>
+            <div class="meta"><div><b>4M+</b><span>People served</span></div><div><b>100+</b><span>Locations</span></div><div><b>$5M+</b><span>Project value</span></div></div>
+            <a class="link" href="https://cmed.com.bd/" target="_blank" rel="noopener">cmed.com.bd <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="card venture wide reveal" data-d="1">
+            <span class="first">National first</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+            <span class="tag">Founder &amp; Director</span>
+            <h3>IRIIC — Institute of Research, Innovation, Incubation &amp; Commercialization</h3>
+            <p>Bangladesh's first university institute uniting research, innovation, incubation and commercialization — home to AIMS Lab, BCI Lab, the Innovation Hub and centers for Digital Health Policy and 4IR collaboration.</p>
+            <a class="link" href="https://iriic.uiu.ac.bd/" target="_blank" rel="noopener">iriic.uiu.ac.bd <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </article>
+          <article class="card venture reveal">
+            <span class="first">Since 2015</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+            <span class="tag">AIMS Lab</span>
+            <h3>Advanced Intelligent Multidisciplinary Systems Lab</h3>
+            <p>Bangladesh's first multidisciplinary R&amp;D lab applying AI, IoT, robotics and AR/VR to bridge research and commercialization.</p>
+            <div class="meta"><div><b>35+</b><span>Projects</span></div><div><b>50+</b><span>Researchers</span></div></div>
+          </article>
+          <article class="card venture reveal" data-d="1">
+            <span class="first">National first</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 2A4.5 4.5 0 005 6.5v.3A4 4 0 003 10.5a4 4 0 001.5 3.1A4.5 4.5 0 009 21h.5V2zM14.5 2A4.5 4.5 0 0119 6.5v.3a4 4 0 012 3.7 4 4 0 01-1.5 3.1A4.5 4.5 0 0115 21h-.5V2z"/></svg></div>
+            <span class="tag">Neurotechnology</span>
+            <h3>Brain–Computer Interface Research Lab</h3>
+            <p>The country's first neuroscience &amp; BCI lab — neuromarketing, neurofeedback for learning, EEG-based depression detection and mental wellness.</p>
+          </article>
+          <article class="card venture reveal" data-d="2">
+            <span class="first">National first</span>
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg></div>
+            <span class="tag">Startups &amp; Talent</span>
+            <h3>University Innovation Hub &amp; AI Forum Bangladesh</h3>
+            <p>Incubating student start-ups with ICT Division support, and championing Responsible AI for All towards the SDGs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= iGP FEATURE ================= -->
+    <section>
+      <div class="container">
+        <div class="feature reveal">
+          <div class="feature-copy">
+            <span class="kicker">Flagship Innovation</span>
+            <h3>The Intelligent General Practitioner (iGP) model</h3>
+            <p>An AI-powered, community-health-worker-driven, patient-centered model for preventive and primary healthcare in low- and middle-income countries — from research, to patent, to commercial scale.</p>
+            <div class="feature-steps">
+              <div><i>1</i><span><b>Screen at the doorstep</b> — CHWs with smart point-of-care devices and AI risk prediction.</span></div>
+              <div><i>2</i><span><b>Connect to a doctor</b> — integrated digital platform with referrals and teleconsultation.</span></div>
+              <div><i>3</i><span><b>Follow up &amp; learn</b> — longitudinal data powering population-health insight and policy.</span></div>
+              <div><i>4</i><span><b>Scale</b> — 100+ sites in Bangladesh and India, reducing out-of-pocket health expenditure.</span></div>
+            </div>
+          </div>
+          <div class="feature-visual">
+            <div class="orbit">
+              <div class="ring"><span class="node" style="top:-12px;left:50%;translate:-50% 0">AI Triage</span><span class="node" style="bottom:-12px;left:50%;translate:-50% 0">IoT Devices</span><span class="node" style="left:-30px;top:50%;translate:0 -50%">Referral</span><span class="node" style="right:-36px;top:50%;translate:0 -50%">Follow-up</span></div>
+              <div class="ring r2"><span class="node" style="top:-12px;left:50%;translate:-50% 0">CHWs</span><span class="node" style="bottom:-12px;left:50%;translate:-50% 0">Doctors</span></div>
+              <div class="core">iGP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INNOVATIONS ================= -->
+    <section class="section" id="innovations">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Innovations</span><h2>Research that <em>ships</em>.</h2></div>
+          <p class="reveal" data-d="1">A selection of the products, platforms and systems developed at AIMS Lab, the BCI Lab and CMED Health — many patented and in use today.</p>
+        </div>
+        <div class="filters reveal" id="projFilters">
+          <button class="filter active" data-f="all">All</button>
+          <button class="filter" data-f="genai">Generative AI</button>
+          <button class="filter" data-f="health">Digital Health</button>
+          <button class="filter" data-f="neuro">BCI &amp; Neuro</button>
+          <button class="filter" data-f="assist">Assistive Tech</button>
+          <button class="filter" data-f="public">Public Systems</button>
+        </div>
+        <div class="proj-grid" id="projGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= JOURNEY ================= -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Journey</span><h2>Two decades across <em>five countries</em>.</h2></div>
+          <p class="reveal" data-d="1">Academia (15+ years) and industry (10+ years) in Bangladesh, Saudi Arabia, the UK, Canada and the USA.</p>
+        </div>
+        <div class="timeline" id="timeline"><div class="fill" id="tlFill"></div></div>
+      </div>
+    </section>
+
+    <!-- ================= AWARDS ================= -->
+    <section class="section" id="awards">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Recognition</span><h2>Honoured at home <em>and abroad</em>.</h2></div>
+          <p class="reveal" data-d="1">25+ national and international awards — several of them conferred on only a handful of individuals nationwide.</p>
+        </div>
+        <div class="awards-major" id="awardsMajor"></div>
+        <div class="awards-list reveal" id="awardsList"></div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS ================= -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Research</span><h2>Selected <em>publications</em>.</h2></div>
+          <p class="reveal" data-d="1">60+ refereed journal papers, 100+ conference papers and 12 books &amp; chapters — in Nature Computational Science, npj Digital Medicine, Scientific Data, BMC, IEEE, Elsevier and more.</p>
+        </div>
+        <div class="pub-highlight" id="pubFeat"></div>
+        <div class="pub-search reveal">
+          <input type="search" id="pubQuery" placeholder="Search papers by title, venue or topic…" aria-label="Search publications" />
+          <div class="filters" id="pubFilters" style="margin:0"></div>
+        </div>
+        <div class="pub-list" id="pubList"></div>
+        <div class="pub-more reveal">
+          <a class="btn btn-ghost" href="https://iriic.uiu.ac.bd/publication/" target="_blank" rel="noopener">Full publication list at IRIIC
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          &nbsp;
+          <a class="btn btn-ghost" href="https://orcid.org/0000-0003-0243-8324" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GRANTS ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Funding</span><h2>Backed by <em>global funders</em>.</h2></div>
+          <p class="reveal" data-d="1">~US$3 million in research funding as Principal Investigator on 43 grants, from the Gates Foundation to IDRC, EPSRC and the World Bank-funded HEAT project.</p>
+        </div>
+        <div class="grants" id="grants"></div>
+      </div>
+    </section>
+
+    <!-- ================= POLICY ================= -->
+    <section class="section" id="policy">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Policy &amp; Advisory</span><h2>Shaping <em>national strategy</em>.</h2></div>
+          <p class="reveal" data-d="1">Strategic advisor to government and multilateral partners on AI governance, digital health transformation, disability-inclusive innovation and climate resilience.</p>
+        </div>
+        <div class="policy-grid">
+          <div class="policy-list reveal" id="policyList"></div>
+          <div class="reveal" data-d="1">
+            <div class="card">
+              <span class="kicker">National policy contributions</span>
+              <div class="pill-list" style="margin-top:18px">
+                <span class="pill">National AI Policy (Draft)</span><span class="pill">National Digital Health Strategy 2021–25</span>
+                <span class="pill">National Disability Policy</span><span class="pill">National Innovation Policy</span>
+                <span class="pill">Technology Needs Assessment</span><span class="pill">MedTech Access &amp; Innovation Strategy</span>
+              </div>
+            </div>
+            <p style="color:var(--muted);margin:32px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.12em">Worked with</p>
+            <div class="partners">
+              <span>WHO</span><span>UNICEF</span><span>World Bank</span><span>ADB</span><span>UNDP</span><span>ILO</span><span>WIPO</span><span>UN Technology Bank</span><span>USAID</span><span>SIDA</span><span>Gates Foundation</span><span>IDRC Canada</span><span>British Council</span><span>MoHFW, GoB</span><span>ICT Division, GoB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TALKS ================= -->
+    <section class="section" id="talks" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Speaking</span><h2>Keynotes &amp; <em>invited talks</em>.</h2></div>
+          <p class="reveal" data-d="1">A sought-after voice on AI, digital health and innovation ecosystems — from Geneva Digital Health Day and Chatham House to the Bangladesh AI Summit.</p>
+        </div>
+        <div class="talks reveal" id="talks"></div>
+      </div>
+    </section>
+
+    <!-- ================= PRESS ================= -->
+    <section class="section" id="press" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Press &amp; Media</span><h2>In the <em>news</em>.</h2></div>
+          <p class="reveal" data-d="1">Coverage of his work and recognitions. For talks, interviews and updates, follow him on Facebook and LinkedIn.</p>
+        </div>
+        <div class="grants" id="press-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= COLLABORATORS ================= -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div class="reveal"><span class="kicker">Network</span><h2>International <em>collaborators</em>.</h2></div>
+          <p class="reveal" data-d="1">Long-standing research partnerships with leading institutions across four continents.</p>
+        </div>
+        <div class="collab reveal" id="collab"></div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <span class="kicker">Contact</span>
+          <h2 style="font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:16px 0 0">Let's build <em style="color:var(--gold-2)">responsible AI</em> that reaches everyone.</h2>
+          <p style="color:var(--muted);max-width:640px;margin:20px 0 0;font-size:17px">Open to research collaboration, PhD &amp; graduate supervision, policy advisory, speaking invitations and partnerships in AI, digital health and neurotechnology.</p>
+          <div class="contact-grid">
+            <a class="contact-card" href="mailto:mamun@cse.uiu.ac.bd">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></span>
+              <div><small>Email</small><span>mamun@cse.uiu.ac.bd</span></div>
+            </a>
+            <a class="contact-card" href="mailto:director@iriic.uiu.ac.bd">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11"/></svg></span>
+              <div><small>IRIIC Office</small><span>director@iriic.uiu.ac.bd</span></div>
+            </a>
+            <a class="contact-card" href="https://www.linkedin.com/in/mamun79bd/" target="_blank" rel="noopener">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4 0-3.2-1.95-3.2s-2.25 1.5-2.25 3.1v6H9z"/></svg></span>
+              <div><small>LinkedIn</small><span>in/mamun79bd</span></div>
+            </a>
+          </div>
+          <p style="color:var(--dim);font-size:14px;margin:28px 0 0">United International University, United City, Madani Avenue, Badda, Dhaka 1212, Bangladesh</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span id="yr"></span> Prof. Khondaker Abdullah Al Mamun, PhD. All rights reserved.</span>
+      <div class="socials" data-socials></div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
