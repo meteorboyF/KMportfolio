@@ -89,7 +89,7 @@
   $("#policyList").innerHTML = S.policy.map(([b, t]) => `<div class="policy-item"><span class="badge">${b}</span><p>${t}</p></div>`).join("");
   $("#talks").innerHTML = S.talks.map(([d, t, p]) => `<div class="talk"><span class="d">${d}</span><div><h5>${t}</h5><p>${p}</p></div></div>`).join("");
   $("#press-grid").innerHTML = S.press
-    .map((p, i) => `<a class="card grant reveal" data-d="${i % 3}" href="${p.u}" ${ext}><div class="funder">${p.a} · ${p.f}</div><h4 style="font-family:var(--serif);font-size:21px">${p.t}</h4><div class="role" style="color:var(--gold);display:flex;gap:6px;align-items:center">Read ${arrow}</div></a>`)
+    .map((p, i) => `<a class="card grant press-card reveal" data-d="${i % 3}" href="${p.u}" ${ext}><div class="funder" style="margin-top:0">${p.a} · ${p.f}</div><h4>${p.t}</h4><div class="role">Read article ${arrow}</div></a>`)
     .join("");
   $("#collab").innerHTML = S.collab.map(([n, o]) => `<div><b>${n}</b><span>${o}</span></div>`).join("");
 
