@@ -127,25 +127,6 @@
   );
   $$("[data-count]").forEach((el) => cio.observe(el));
 
-  /* ---------- Typed roles ---------- */
-  const typed = $("#typed");
-  if (!reduce) {
-    let ri = 0, ci = S.roles[0].length, del = true;
-    const step = () => {
-      const word = S.roles[ri];
-      if (del) {
-        ci--;
-        if (ci === 0) { del = false; ri = (ri + 1) % S.roles.length; }
-      } else {
-        ci++;
-        if (ci === S.roles[ri].length) { del = true; typed.textContent = S.roles[ri]; return setTimeout(step, 2000); }
-      }
-      typed.textContent = (del ? word : S.roles[ri]).slice(0, ci);
-      setTimeout(step, del ? 40 : 75);
-    };
-    setTimeout(step, 2400);
-  }
-
   /* ---------- Nav, progress, timeline fill, to-top ---------- */
   const nav = $("#nav"), prog = $("#progress"), toTop = $("#toTop"), fill = $("#tlFill");
   const sections = $$("main section[id]");
@@ -170,67 +151,4 @@
   menuBtn.onclick = () => navLinks.classList.toggle("open");
   links.forEach((a) => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-  /* ---------- Cursor glow + card spotlight ---------- */
-  const glow = $("#glow");
-  addEventListener("pointermove", (e) => {
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-    const card = e.target.closest(".card");
-    if (card) {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - r.left + "px");
-      card.style.setProperty("--my", e.clientY - r.top + "px");
-    }
-  });
-
-  /* ---------- Neural network canvas ---------- */
-  const cv = $("#neural"), ctx = cv.getContext("2d");
-  let W, H, nodes = [], mouse = { x: -999, y: -999 }, running = true;
-  const DPR = Math.min(devicePixelRatio || 1, 2);
-  const init = () => {
-    W = cv.offsetWidth; H = cv.offsetHeight;
-    cv.width = W * DPR; cv.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = Math.min(110, Math.floor((W * H) / 14000));
-    nodes = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 0.6, g: Math.random() < 0.18,
-    }));
-  };
-  const draw = () => {
-    if (!running) return;
-    ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      if (!reduce) { a.x += a.vx; a.y += a.vy; }
-      if (a.x < 0 || a.x > W) a.vx *= -1;
-      if (a.y < 0 || a.y > H) a.vy *= -1;
-      const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-      if (dm < 160) { a.x += (a.x - mouse.x) * 0.006; a.y += (a.y - mouse.y) * 0.006; }
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 130) {
-          ctx.strokeStyle = a.g || b.g ? `rgba(233,183,100,${(1 - d / 130) * 0.35})` : `rgba(61,214,198,${(1 - d / 130) * 0.22})`;
-          ctx.lineWidth = 0.7;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-        }
-      }
-      ctx.fillStyle = a.g ? "rgba(246,217,163,.9)" : "rgba(160,235,225,.7)";
-      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
-    }
-    requestAnimationFrame(draw);
-  };
-  init();
-  draw();
-  addEventListener("resize", init);
-  cv.parentElement.addEventListener("pointermove", (e) => {
-    const r = cv.getBoundingClientRect();
-    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
-  });
-  new IntersectionObserver(([en]) => {
-    const was = running;
-    running = en.isIntersecting;
-    if (running && !was) draw();
-  }).observe(cv);
 })();
