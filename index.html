@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -398,9 +398,26 @@
     </div>
   </footer>
 
+  <div class="modal" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+      <div class="pm-top"><span class="cat" id="pmCat"></span><span class="status" id="pmStatus"></span></div>
+      <h3 id="pmTitle"></h3>
+      <p id="pmDesc"></p>
+      <ul class="pm-notes" id="pmNotes"></ul>
+      <div id="pmLinksWrap"><h5>Papers &amp; links</h5><div class="pm-links" id="pmLinks"></div></div>
+      <div class="pm-foot">
+        <a class="btn btn-primary" href="#contact" data-close>Discuss this project</a>
+        <a class="btn btn-ghost" href="https://iriic.uiu.ac.bd/" target="_blank" rel="noopener">More at IRIIC</a>
+        <span class="pm-nav"><button id="pmPrev" aria-label="Previous project">&larr;</button><button id="pmNext" aria-label="Next project">&rarr;</button></span>
+      </div>
+    </div>
+  </div>
+
   <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-  <script src="data.js"></script>
-  <script src="main.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>

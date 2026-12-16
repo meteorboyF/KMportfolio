@@ -28,7 +28,7 @@
   $("#projGrid").innerHTML = S.projects
     .map((p, i) => {
       const [cls, lbl] = statusName[p.s];
-      return `<article class="card proj reveal" data-d="${i % 3}" data-c="${p.c}">
+      return `<article class="card proj reveal" data-d="${i % 3}" data-c="${p.c}" data-i="${i}" role="button" tabindex="0" aria-label="${p.n} — view details">
         <div class="proj-top"><span class="cat ${p.c}">${catName[p.c]}</span><span class="status ${cls}">${lbl}</span></div>
         <h4>${p.n}</h4><p>${p.d}</p></article>`;
     })
@@ -100,6 +100,59 @@
     $$("#projFilters .filter").forEach((x) => x.classList.toggle("active", x === b));
     const f = b.dataset.f;
     $$("#projGrid .proj").forEach((c) => c.classList.toggle("hide", f !== "all" && c.dataset.c !== f));
+  });
+
+  /* ---------- Project detail modal ---------- */
+  const modal = $("#projModal");
+  let cur = 0, lastFocus = null;
+  const visible = () => $$("#projGrid .proj:not(.hide)").map((c) => +c.dataset.i);
+  const fillModal = (i) => {
+    cur = i;
+    const p = S.projects[i], info = S.projectInfo[p.n] || { x: [], l: [] };
+    const [cls, lbl] = statusName[p.s];
+    $("#pmCat").className = "cat " + p.c;
+    $("#pmCat").textContent = catName[p.c];
+    $("#pmStatus").className = "status " + cls;
+    $("#pmStatus").textContent = lbl;
+    $("#pmTitle").textContent = p.n;
+    $("#pmDesc").textContent = p.d;
+    $("#pmNotes").innerHTML = info.x.map((x) => `<li>${x}</li>`).join("");
+    $("#pmLinksWrap").hidden = !info.l.length;
+    $("#pmLinks").innerHTML = info.l.map(([t, u]) => `<a href="${u}" ${ext}>${t}</a>`).join("");
+  };
+  const openModal = (i) => {
+    lastFocus = document.activeElement;
+    fillModal(i);
+    modal.hidden = false;
+    document.body.classList.add("locked");
+    $(".modal-close", modal).focus();
+  };
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.classList.remove("locked");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  const step = (d) => {
+    const v = visible(), k = v.indexOf(cur);
+    fillModal(v[(k + d + v.length) % v.length]);
+    $(".modal-panel", modal).scrollTop = 0;
+  };
+  $("#projGrid").addEventListener("click", (e) => {
+    const c = e.target.closest(".proj");
+    if (c) openModal(+c.dataset.i);
+  });
+  $("#projGrid").addEventListener("keydown", (e) => {
+    const c = e.target.closest(".proj");
+    if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openModal(+c.dataset.i); }
+  });
+  modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(); });
+  $("#pmPrev").onclick = () => step(-1);
+  $("#pmNext").onclick = () => step(1);
+  addEventListener("keydown", (e) => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
   });
 
   /* ---------- Reveal on scroll ---------- */
