@@ -471,7 +471,7 @@ body.locked { overflow: hidden; }
 .contact h2 { color: #fff; font-size: clamp(40px, 6vw, 84px) !important; max-width: 900px; }
 .contact h2 em { color: #c9d1ff; }
 .contact .lede { color: rgba(255, 255, 255, 0.82); max-width: 640px; margin: 24px 0 0; font-size: 19px; }
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+.contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 48px; }
 .contact-card { display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: 20px; background: #fff; color: var(--text); transition: transform 0.35s var(--ease), box-shadow 0.35s; }
 .contact-card:hover { transform: translateY(-5px); box-shadow: 0 24px 40px -20px rgba(0, 0, 0, 0.45); }
 .contact-card .ic { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--tint-blue); color: var(--blue); flex: none; }
