@@ -115,7 +115,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero { padding-top: 130px; }
   .hero-grid { grid-template-columns: 1fr; gap: 56px; }
   .portrait-wrap { justify-self: center; max-width: 360px; }
-  .chip-1 { left: -14px; } .chip-2 { right: -14px; }
+  .portrait-wrap { margin-bottom: 36px; }
+  .chip { padding: 9px 14px 9px 9px; gap: 10px; border-radius: 14px; }
+  .chip .ic { width: 34px; height: 34px; border-radius: 10px; }
+  .chip b { font-size: 16px; } .chip span { font-size: 12px; }
+  .chip-1 { left: -12px; right: auto; top: auto; bottom: 70px; }
+  .chip-2 { right: -12px; left: auto; top: auto; bottom: -26px; }
 }
 
 /* ---------- Marquee ---------- */
