@@ -125,11 +125,14 @@
     fillModal(i);
     modal.hidden = false;
     document.body.classList.add("locked");
+    window.__lenis && window.__lenis.stop();
+    $("#cursorView").classList.remove("on");
     $(".modal-close", modal).focus();
   };
   const closeModal = () => {
     modal.hidden = true;
     document.body.classList.remove("locked");
+    window.__lenis && window.__lenis.start();
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   };
   const step = (d) => {
@@ -154,6 +157,30 @@
     if (e.key === "ArrowRight") step(1);
     if (e.key === "ArrowLeft") step(-1);
   });
+
+  /* ---------- Split headings into words ---------- */
+  const splitWords = (el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(" "));
+            const w = document.createElement("span");
+            w.className = "w";
+            w.innerHTML = `<span style="--i:${i++}"></span>`;
+            w.firstChild.textContent = part;
+            frag.appendChild(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== "BR" && !n.classList.contains("phd")) walk(n);
+      });
+    };
+    walk(el);
+  };
+  if (!reduce) $$(".hero h1, .section h2, .section-head h2, .feature-copy h3").forEach(splitWords);
 
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(
@@ -184,8 +211,23 @@
   const nav = $("#nav"), prog = $("#progress"), toTop = $("#toTop"), fill = $("#tlFill");
   const sections = $$("main section[id]");
   const links = $$(".nav-links a[href^='#']");
+  const pin = $("#awardsPin"), track = $("#awardsMajor"), pinBar = $("#pinBar"), heroImg = $(".portrait img");
+  let travel = 0;
+  const sizePin = () => {
+    if (innerWidth > 1000) {
+      track.style.transform = "";
+      travel = Math.max(0, track.scrollWidth - innerWidth);
+      pin.style.height = $(".pin-sticky", pin).offsetHeight + travel + "px";
+    } else { travel = 0; pin.style.height = ""; }
+  };
   const onScroll = () => {
     const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if (travel) {
+      const k = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / travel));
+      track.style.transform = `translate3d(${-k * travel}px,0,0)`;
+      pinBar.style.transform = `scaleX(${k})`;
+    }
+    if (!reduce && y < innerHeight * 1.2) heroImg.style.setProperty("--py", `${-Math.min(y * 0.08, 48)}px`);
     nav.classList.toggle("scrolled", y > 20);
     prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
     toTop.classList.toggle("show", y > 800);
@@ -197,8 +239,43 @@
     links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
   };
   addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { sizePin(); onScroll(); });
+  addEventListener("load", () => { sizePin(); onScroll(); });
+  sizePin();
   onScroll();
-  toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+  /* ---------- Smooth scrolling (Lenis) ---------- */
+  const scrollToTarget = (target) => {
+    if (window.__lenis) window.__lenis.scrollTo(target, { offset: target === 0 ? 0 : -90, duration: 1.4 });
+    else typeof target === "number" ? scrollTo({ top: target, behavior: "smooth" }) : target.scrollIntoView({ behavior: "smooth" });
+  };
+  if (window.Lenis && !reduce) {
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    window.__lenis = lenis;
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href");
+    const t = id === "#top" ? 0 : $(id);
+    if (t === null) return;
+    e.preventDefault();
+    setTimeout(() => scrollToTarget(t), 0);
+    history.replaceState(null, "", id);
+  });
+  toTop.onclick = () => scrollToTarget(0);
+
+  /* ---------- "View" cursor on project cards ---------- */
+  const cv = $("#cursorView");
+  if (matchMedia("(hover: hover)").matches) {
+    addEventListener("pointermove", (e) => {
+      cv.style.left = e.clientX + "px";
+      cv.style.top = e.clientY + "px";
+      cv.classList.toggle("on", !!e.target.closest(".proj") && modal.hidden);
+    }, { passive: true });
+  }
 
   const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
   menuBtn.onclick = () => navLinks.classList.toggle("open");

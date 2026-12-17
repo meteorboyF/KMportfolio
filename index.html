@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://api.fontshare.com" />
   <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=9" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,6 +32,7 @@
 </head>
 <body>
   <div class="progress" id="progress"></div>
+  <div class="cursor-view" id="cursorView" aria-hidden="true">View</div>
 
   <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
@@ -111,7 +112,7 @@
         <div class="about-body reveal" data-d="1">
           <p>
             <strong>Prof. Khondaker Abdullah Al Mamun</strong> is Professor of Artificial Intelligence in the Department of CSE at
-            <strong>United International University (UIU)</strong>, Director of its Graduate Program, and Vice President of the
+            <strong>United International University (UIU)</strong> and Vice President of the
             School of AI, Innovation and Entrepreneurship at <strong>Washington University of Science and Technology (WUST), USA</strong>.
           </p>
           <p>
@@ -144,7 +145,7 @@
     <section style="padding:0 0 110px">
       <div class="container">
         <div class="stats reveal">
-          <div class="stat"><div class="num"><span data-count="175">0</span><sup>+</sup></div><p>Publications — journals, conferences &amp; book chapters</p></div>
+          <div class="stat"><div class="num"><span data-count="200">0</span><sup>+</sup></div><p>Publications — journals, conferences &amp; book chapters</p></div>
           <div class="stat"><div class="num">$<span data-count="3">0</span><sup>M+</sup></div><p>Research funding secured as PI on 43 grants</p></div>
           <div class="stat"><div class="num"><span data-count="700">0</span><sup>+</sup></div><p>Students supervised — PhD, Masters, theses &amp; interns</p></div>
           <div class="stat"><div class="num"><span data-count="15">0</span></div><p>Patents &amp; copyrights accepted or in process</p></div>
@@ -260,13 +261,20 @@
     </section>
 
     <!-- ================= AWARDS ================= -->
-    <section class="section" id="awards">
-      <div class="container">
-        <div class="section-head">
-          <div class="reveal"><span class="kicker" data-n="05">Recognition</span><h2>Honoured at home <em>and abroad</em>.</h2></div>
-          <p class="reveal" data-d="1">25+ national and international awards — several of them conferred on only a handful of individuals nationwide.</p>
+    <section id="awards">
+      <div class="pin" id="awardsPin">
+        <div class="pin-sticky">
+          <div class="container">
+            <div class="section-head">
+              <div class="reveal"><span class="kicker" data-n="05">Recognition</span><h2>Honoured at home <em>and abroad</em></h2></div>
+              <p class="reveal" data-d="1">25+ national and international awards — several conferred on only a handful of individuals nationwide. <span class="pin-hint">Keep scrolling →</span></p>
+            </div>
+          </div>
+          <div class="pin-viewport"><div class="awards-major" id="awardsMajor"></div></div>
+          <div class="container"><div class="pin-bar"><i id="pinBar"></i></div></div>
         </div>
-        <div class="awards-major" id="awardsMajor"></div>
+      </div>
+      <div class="container" style="padding-bottom:110px">
         <div class="awards-list reveal" id="awardsList"></div>
       </div>
     </section>
@@ -276,7 +284,7 @@
       <div class="container">
         <div class="section-head">
           <div class="reveal"><span class="kicker" data-n="06">Research</span><h2>Selected <em>publications</em></h2></div>
-          <p class="reveal" data-d="1">60+ refereed journal papers, 100+ conference papers and 12 books &amp; chapters — in Nature Computational Science, npj Digital Medicine, Scientific Data, BMC, IEEE, Elsevier and more.</p>
+          <p class="reveal" data-d="1">200+ publications — refereed journals, conference papers, books and chapters — in Nature Computational Science, npj Digital Medicine, Scientific Data, BMC, IEEE, Elsevier and more.</p>
         </div>
         <div class="pub-highlight" id="pubFeat"></div>
         <div class="pub-search reveal">
@@ -392,9 +400,22 @@
   </main>
 
   <footer>
-    <div class="container foot">
-      <span>© <span id="yr"></span> Prof. Khondaker Abdullah Al Mamun, PhD. All rights reserved.</span>
-      <div class="socials" data-socials></div>
+    <div class="container">
+      <div class="foot-top">
+        <div>
+          <p class="foot-lead">Research, policy, speaking or partnership enquiries are welcome.</p>
+          <a class="btn btn-primary" href="mailto:mamun@cse.uiu.ac.bd">mamun@cse.uiu.ac.bd
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+        </div>
+        <nav class="foot-col"><b>Explore</b><a href="#about">About</a><a href="#ventures">Labs &amp; Ventures</a><a href="#innovations">Innovations</a><a href="#journey">Journey</a></nav>
+        <nav class="foot-col"><b>Work</b><a href="#awards">Awards</a><a href="#publications">Publications</a><a href="#talks">Speaking</a><a href="#press">Press</a></nav>
+        <nav class="foot-col"><b>Elsewhere</b><a href="https://www.linkedin.com/in/mamun79bd/" target="_blank" rel="noopener">LinkedIn</a><a href="https://orcid.org/0000-0003-0243-8324" target="_blank" rel="noopener">ORCID</a><a href="https://iriic.uiu.ac.bd/" target="_blank" rel="noopener">IRIIC</a><a href="assets/Prof-Mamun-CV-2026.pdf" target="_blank" rel="noopener">Download CV</a></nav>
+      </div>
+      <div class="wordmark" aria-hidden="true">K.&nbsp;A.&nbsp;Mamun</div>
+      <div class="foot">
+        <span>© <span id="yr"></span> Prof. Khondaker Abdullah Al Mamun, PhD</span>
+        <span>Dhaka, Bangladesh · USA</span>
+      </div>
     </div>
   </footer>
 
@@ -417,7 +438,8 @@
 
   <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
-  <script src="data.js?v=5"></script>
-  <script src="main.js?v=5"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="data.js?v=9" defer></script>
+  <script src="main.js?v=9" defer></script>
 </body>
 </html>

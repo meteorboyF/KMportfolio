@@ -67,10 +67,10 @@ window.SITE = {
 
   timeline: [
     { d: "Present", t: "Vice President, School of AI, Innovation & Entrepreneurship", o: "Washington University of Science and Technology (WUST), USA", p: "Leading the school's strategy for AI education, innovation and entrepreneurship." },
-    { d: "Aug 2025 — Present", t: "Director, Graduate Program, Dept. of CSE", o: "United International University, Dhaka", p: "Leads M.Sc. CSE programs across Data Science, Cyber Security, Software Engineering, Intelligent Computing, Business Intelligence and Health Informatics." },
     { d: "2015 — Present", t: "Founding Director, AIMS Lab → IRIIC", o: "United International University, Dhaka", p: "Oversees AIMS Lab, BCI Lab, the Innovation Hub and research centers; 35+ funded projects and over US$3M in research funding." },
     { d: "Jun 2018 — Present", t: "Professor of Artificial Intelligence, Dept. of CSE", o: "United International University, Dhaka", p: "Teaches AI, Machine Learning, Research Methodology and Technology Entrepreneurship; founded the BCI Research Lab." },
     { d: "Sep 2016 — Present", t: "Founder & Chairman", o: "CMED Health Limited, Dhaka", p: "30+ projects worth US$5M+ with DGHS, UNICEF, UNDP, ILO, USAID-MTaPS, SIDA, PKSF and more." },
+    { d: "2025 — 2026", t: "Director, Graduate Program, Dept. of CSE", o: "United International University, Dhaka", p: "Directed the M.Sc. CSE programs across Data Science, Cyber Security, Software Engineering, Intelligent Computing, Business Intelligence and Health Informatics." },
     { d: "Oct 2014 — Jun 2018", t: "Associate Professor & Founder, AIMS Lab", o: "United International University, Dhaka", p: "Built new lab modules, led curriculum development and grew the AIMS Lab research portfolio." },
     { d: "May 2012 — Jul 2014", t: "Postdoctoral Research Fellow", o: "University of Toronto (IBBME) & Holland Bloorview Kids Rehabilitation Hospital, Canada", p: "Bio-intelligent systems, medical diagnostic devices, assistive technologies and brain–machine interfaces with Prof. Tom Chau." },
     { d: "Oct 2009 — Jul 2012", t: "PhD Researcher & Instructor", o: "University of Southampton, UK", p: "PhD in Computer Science & Medical Engineering (ISVR) — pattern identification of movement-related states in biosignals; taught Python, algorithms and research methods." },
